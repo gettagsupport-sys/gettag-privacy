@@ -1,0 +1,43 @@
+name: Story 24 hour timer
+on:
+  push:
+    paths: [stories.json]
+permissions:
+  contents: write
+  pages: write
+concurrency: stories-timer
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Nayi story par time likho
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          data = json.load(open('stories.json', encoding='utf-8-sig'))
+          now = datetime.datetime.now(datetime.timezone.utc)
+          changed = False
+          for n, s in enumerate(data['stories']):
+              key = '|'.join(str(s.get(k, '')) for k in ('title', 'text', 'image', 'link'))
+              if s.get('stamp') != key:
+                  s['stamp'] = key
+                  s['expires'] = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+                  s['id'] = '%d-%d' % (now.timestamp(), n)
+                  changed = True
+          if changed:
+              with open('stories.json', 'w', encoding='utf-8') as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+          PY
+      - name: Save aur site update karo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "story-timer"
+          git config user.email "actions@github.com"
+          git commit -am "Story time set"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
