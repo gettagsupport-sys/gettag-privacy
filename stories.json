@@ -1,13 +1,13 @@
 {
   "stories": [
     {
-      "id": "1798725964-0",
-      "title": "Follow On Instagram Now",
-      "text": "Naye updates ke liye Instagram par follow karein!",
-      "image": "https://gettagsupport-sys.github.io/gettag-privacy/story2.jpg",
-      "link": "https://www.instagram.com/gettag2026/?hl=en",
-      "stamp": "Follow On Instagram Now|Naye updates ke liye Instagram par follow karein!|https://gettagsupport-sys.github.io/gettag-privacy/story2.jpg|https://www.instagram.com/gettag2026/?hl=en",
-      "expires": "2026-12-31T14:06:04Z"
+      "id": "insta-1",
+      "title": "Follow Get Tag on Instagram",
+      "text": "Get YouTube SEO tips, app updates and new features first. Follow @gettag2026 on Instagram.",
+      "image": "insta.jpg",
+      "link": "https://www.instagram.com/gettag2026/",
+      "linkText": "Follow on Instagram",
+      "expires": "2027-01-02T09:30:00+05:30"
     }
   ]
 }
